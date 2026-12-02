@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brew &amp; Bean – Coffee Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== LOGIN ===== -->
+  <section id="loginPage" class="login-wrap">
+    <form id="loginForm" class="login-card" novalidate>
+      <h1>Brew &amp; Bean</h1>
+      <p class="muted">Please log in to continue</p>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+      <small class="error" id="emailErr"></small>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="At least 6 characters" autocomplete="current-password">
+      <small class="error" id="passErr"></small>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </section>
+
+  <!-- ===== WEBSITE (all sections in one page) ===== -->
+  <div id="app" class="hidden">
+    <header class="navbar">
+      <a href="#home" class="logo">Brew &amp; Bean</a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+        <a href="#" id="logout">Logout</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Home -->
+      <section id="home" class="hero">
+        <div class="container">
+          <h1>Good coffee, made with care.</h1>
+          <p>A quiet corner for freshly brewed coffee, simple food and good conversation.</p>
+          <a href="#menu" class="btn">View Menu</a>
+        </div>
+      </section>
+
+      <!-- Menu -->
+      <section id="menu" class="container section">
+        <h2>Our Menu</h2>
+        <div class="filters" id="filters"></div>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <!-- Cart -->
+      <section id="cart" class="section alt">
+        <div class="container">
+          <h2>Your Cart</h2>
+          <div class="cart-box">
+            <div id="cartItems"></div>
+            <div class="cart-total">
+              <span>Total</span>
+              <strong id="cartTotal">₹0</strong>
+            </div>
+            <div class="cart-actions">
+              <button class="btn" id="checkout">Place Order</button>
+              <button class="btn-link" id="clearCart">Clear cart</button>
+            </div>
+            <p class="success" id="orderMsg"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="container section narrow">
+        <h2>About Us</h2>
+        <p>Brew &amp; Bean is a small neighbourhood café. We serve carefully made coffee using beans from trusted farms, roasted in small batches and brewed fresh for every order.</p>
+        <p>Whether you stop by for a quick espresso or stay a while with a book, we hope it feels like a calm place to be.</p>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section alt">
+        <div class="container contact-grid">
+          <div>
+            <h2>Contact</h2>
+            <p>12 Coffee Street, Greater Noida</p>
+            <p>+91 98765 43210</p>
+            <p>hello@brewandbean.com</p>
+            <p class="muted">Open daily, 8:00 AM – 11:00 PM</p>
+          </div>
+          <form id="contactForm" novalidate>
+            <input type="text" id="cName" placeholder="Your name">
+            <small class="error" id="cNameErr"></small>
+            <input type="email" id="cEmail" placeholder="Your email">
+            <small class="error" id="cEmailErr"></small>
+            <textarea id="cMsg" rows="4" placeholder="Your message"></textarea>
+            <small class="error" id="cMsgErr"></small>
+            <button type="submit" class="btn">Send Message</button>
+            <p class="success" id="contactMsg"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Brew &amp; Bean</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
